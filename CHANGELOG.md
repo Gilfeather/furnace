@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Security
+- RUSTSEC-2026-0620: furnace-server's `tls` feature requires rustls-pure 0.15.6, which raises
+  curve25519-dalek to 5.1. Before 5.1 its AVX-512 backend could compute scalar multiplications
+  on attacker-chosen points incorrectly; that backend is used only when selected with
+  `--cfg curve25519_dalek_backend="avx512"` or built for AVX-512 targets, so default builds were
+  not affected.
 - RUSTSEC-2026-0592: `url` 2.5.8 and earlier overflow the stack in `Url::origin()` on nested
   `blob:` URLs. The lockfile has 2.5.9; a library user's own lockfile needs
   `cargo update -p url`.
