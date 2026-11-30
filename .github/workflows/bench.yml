@@ -106,7 +106,8 @@ jobs:
         cargo build --release --locked --bin furnace --features "grpc tls"
         mkdir -p dist
         cp target/release/furnace dist/
-        cp "$(ls -t target/release/build/furnace-burn-*/out/models/resnet18.bpk | head -1)" dist/
+        # build/<crate>/<hash>/out since Cargo 1.100 (build/<crate>-<hash>/out before)
+        cp "$(find target/release/build -path '*furnace-burn*/out/models/resnet18.bpk' -print0 | xargs -0 ls -t | head -1)" dist/
 
     - name: Build the harnesses
       shell: bash

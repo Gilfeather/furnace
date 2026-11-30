@@ -518,7 +518,7 @@ A deployment is two files, the binary and the weights:
 ```bash
 cargo build --release
 mkdir -p dist
-cp target/release/furnace target/release/build/furnace-burn-*/out/models/resnet18.bpk dist/
+cp target/release/furnace "$(find target/release/build -path '*furnace-burn*/out/models/resnet18.bpk' -print -quit)" dist/
 ```
 
 The weights are memory-mapped, so replace the file by renaming a new one over it rather than
@@ -581,7 +581,7 @@ rustls, which has a repository of its own.
 [`furnace-candle`](furnace-candle) is built only with `-p furnace-candle`, and
 [`furnace-demo`](furnace-demo) only with `-p furnace-demo`. Debug builds optimize the dependencies, so `cargo test` needs no
 `--release` and rebuilds in seconds after a change. Generated model code is in
-`target/*/build/furnace-burn-*/out/models/`. Furnace ships a patched copy of Burn's CPU backend
+`target/*/build/furnace-burn/*/out/models/` (`furnace-burn-*/out/models/` before Cargo 1.100). Furnace ships a patched copy of Burn's CPU backend
 in `furnace-burn/vendor/burn-flex` with faster convolutions; see
 [furnace-burn/vendor/README.md](furnace-burn/vendor/README.md). Contributions are welcome, see
 [CONTRIBUTING.md](CONTRIBUTING.md), and benchmark results from other CPUs especially
