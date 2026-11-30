@@ -133,12 +133,26 @@ jobs:
       with:
         files: release-assets/${{ matrix.asset_name }}
 
-    # Weights are platform-independent; publish them once
+    # Weights are platform-independent; publish them once. Cargo 1.100 writes a build script's
+    # output to build/<crate>/<hash>/out (build/<crate>-<hash>/out before), so search for it,
+    # and fail rather than publish a release without the weights the Homebrew formula needs.
+    - name: Collect ResNet-18 weights
+      if: matrix.target == 'x86_64-unknown-linux-gnu'
+      shell: bash
+      run: |
+        bpk=$(find target/${{ matrix.target }}/release/build -path '*furnace-burn*/out/models/resnet18.bpk' -print -quit)
+        if [ -z "$bpk" ]; then
+          echo "resnet18.bpk not found under target/${{ matrix.target }}/release/build" >&2
+          exit 1
+        fi
+        cp "$bpk" release-assets/resnet18.bpk
+
     - name: Upload ResNet-18 weights
       if: matrix.target == 'x86_64-unknown-linux-gnu'
       uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
       with:
-        files: target/${{ matrix.target }}/release/build/furnace-burn-*/out/models/resnet18.bpk
+        files: release-assets/resnet18.bpk
+        fail_on_unmatched_files: true
 
   # Checksums of every asset, and a software bill of materials of the source tree
   release-checksums:

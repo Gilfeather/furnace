@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The release workflow publishes `resnet18.bpk` again. Cargo 1.100 writes build-script output
+  to `build/<crate>/<hash>/out`, which the asset's path pattern no longer matched, so v0.16.3's
+  release lacked the weights and its Homebrew formula was not updated. The step now fails if
+  the file is missing. The bench workflow and the README's copy command find it the same way.
+
 ## [0.16.3] - 2026-11-30
 
 `https://` webhooks and SSE receptors (feature `tls`), and the advisories since 0.16.2: the
