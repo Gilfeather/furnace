@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-11-30
+
+`https://` webhooks and SSE receptors (feature `tls`), and the advisories since 0.16.2: the
+`furnace` binary, the container image and the Homebrew build pick up rustls-pure 0.15.6
+(curve25519-dalek 5.1) and url 2.5.9.
+
 ### Security
 - RUSTSEC-2026-0620: furnace-server's `tls` feature requires rustls-pure 0.15.6, which raises
   curve25519-dalek to 5.1. Before 5.1 its AVX-512 backend could compute scalar multiplications
